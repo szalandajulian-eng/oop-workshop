@@ -7,22 +7,23 @@
 
 #include <vector>
 #include "Container.h"
+#include "Loadable.h"
 
 const unsigned MAX_HEIGHT = 10;
 
-class ContainerStack {
+class ContainerStack : public Loadable {
 private:
     std::vector<Container> containers;
 
 public:
     ContainerStack();
-    ~ContainerStack();
+    ~ContainerStack() override;
 
-    int getCapacity() const;          // ile kontenerów maksymalnie zmieści się na stosie
-    int getSize() const;              // ile kontenerów jest teraz na stosie
-    Container& at(int height);        // dostęp do kontenera na danej wysokości (REFERENCJA, nie kopia)
-    void take(Container container);   // kładzie kontener na wierzch stosu
-    Container give();                 // zdejmuje kontener z wierzchu i oddaje go (KOPIA)
+    int getCapacity() const override;
+    int getSize() const override;
+    Container& at(int height) override;
+    void take(Container container) override;
+    Container give() override;
 };
 
 #endif //OOPPROJECT_CONTAINERSTACK_H

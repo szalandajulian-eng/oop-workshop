@@ -10,6 +10,8 @@ set(SOURCE_FILES
         src/ContainerStack.cpp
         include/Crane.h
         src/Crane.cpp
+        include/Loadable.h
+        src/Loadable.cpp
 )
 
 add_library(Library ${SOURCE_FILES})

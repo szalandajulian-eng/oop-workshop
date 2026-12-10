@@ -103,4 +103,15 @@ BOOST_AUTO_TEST_CASE(testStack_takeExactlyCapacity_sizeShouldEqualCapacity) {
     BOOST_REQUIRE_EQUAL(stack.getSize(), stack.getCapacity());
 }
 
+// Test 12: ContainerStack używany jako Loadable (canTake/canGive/getSize działają przez bazę)
+BOOST_AUTO_TEST_CASE(ContainerStack_UsedAsLoadable_CanTakeAndGive) {
+    ContainerStack stack;
+    Loadable& l = stack;
+    BOOST_CHECK(l.canTake());
+    BOOST_CHECK(!l.canGive());
+    l.take(Container(1));
+    BOOST_CHECK(l.canGive());
+    BOOST_CHECK_EQUAL(l.getSize(), 1);
+}
+
 BOOST_AUTO_TEST_SUITE_END()
