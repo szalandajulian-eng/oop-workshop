@@ -51,23 +51,30 @@ void Crane::park() {
 }
 
 // Załadunek tylko nad naczepą i gdy dźwig jest pusty.
-void Crane::load(Container c) {
+// Dźwig bierze kontener ze źródła (Truck, ContainerStack...).
+void Crane::loadFrom(Loadable& source) {
     if (!isUnloaded()) {
         throw std::logic_error(
             "Crane can only be loaded over the trailer when empty");
     }
-    container = c;
+    if (!source.canGive()) {
+        throw std::logic_error("Nothing to load from the source");
+    }
+    container = source.give();
 }
 
 // Rozładunek tylko nad naczepą i gdy dźwig coś trzyma.
-Container Crane::unload() {
+// Dźwig odkłada kontener na cel (Truck, ContainerStack...).
+void Crane::unloadOnto(Loadable& target) {
     if (!isLoaded()) {
         throw std::logic_error(
             "Crane can only be unloaded over the trailer when loaded");
     }
-    Container unloaded = container;  // zapamiętaj kontener
-    container = Container();         // opróżnij dźwig
-    return unloaded;                 // oddaj kontener
+    if (!target.canTake()) {
+        throw std::logic_error("Target has no free place");
+    }
+    target.take(container);
+    container = Container();   // opróżnij dźwig dopiero po udanym odłożeniu
 }
 
 // ----- Ruch -----

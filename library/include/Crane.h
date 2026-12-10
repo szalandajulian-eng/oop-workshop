@@ -5,10 +5,9 @@
 #ifndef OOPPROJECT_CRANE_H
 #define OOPPROJECT_CRANE_H
 
-#endif //OOPPROJECT_CRANE_H
-
 #include "Container.h"
 #include "ContainerStack.h"
+#include "Loadable.h"
 
 const unsigned MAX_STACKS = 5;   // ile stosów jest na placu
 
@@ -33,8 +32,8 @@ public:
 
     // operacje
     void park();
-    void load(Container c);
-    Container unload();
+    void loadFrom(Loadable& source);     // bierze kontener z naczepy/stosu
+    void unloadOnto(Loadable& target);   // odkłada kontener na naczepę/stos
     void forward(int steps);
     void backward(int steps);
     void pickUp();
@@ -48,3 +47,5 @@ public:
     bool canPickUp();
     bool canPutDown();
 };
+
+#endif //OOPPROJECT_CRANE_H
