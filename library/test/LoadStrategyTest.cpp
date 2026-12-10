@@ -3,7 +3,7 @@
 //
 
 #include <boost/test/unit_test.hpp>
-#include "LoadStrategy.h"
+#include "LoadStrategyTest.h"
 
 // Pomocnik: kontener o danym numerze, tarze i wytrzymałości.
 static Container makeContainer(int number, double tare, double strength) {
@@ -101,8 +101,8 @@ BOOST_AUTO_TEST_CASE(testStrategy_usedAsInterface_behavesDifferently) {
     stack.take(makeContainer(1, 100, 30));
     Container heavy = makeContainer(2, 50, 0);
 
-    LoadStrategy& a = free;
-    LoadStrategy& b = weight;
+    LoadStrategyTest& a = free;
+    LoadStrategyTest& b = weight;
     BOOST_CHECK(a.canPutDown(heavy, stack));    // jest miejsce
     BOOST_CHECK(!b.canPutDown(heavy, stack));   // ale dół za słaby
 }

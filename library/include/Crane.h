@@ -5,9 +5,11 @@
 #ifndef OOPPROJECT_CRANE_H
 #define OOPPROJECT_CRANE_H
 
+#include <memory>
 #include "Container.h"
 #include "ContainerStack.h"
 #include "Loadable.h"
+#include "LoadStrategyTest.h"
 
 const unsigned MAX_STACKS = 5;   // ile stosów jest na placu
 
@@ -19,9 +21,10 @@ private:
     int position;                       // gdzie jest dźwig
     ContainerStack storage[MAX_STACKS]; // plac składowy
     Container container;                // to, co dźwig trzyma
+    std::shared_ptr<LoadStrategyTest> strategy;  // zasady kładzenia kontenerów na stosie
 
 public:
-    Crane();
+    explicit Crane(std::shared_ptr<LoadStrategyTest> strategy);
 
     // pytania o stan
     bool isParked() const;
@@ -38,6 +41,9 @@ public:
     void backward(int steps);
     void pickUp();
     void putDown();
+
+    // strategia
+    void changeStrategy(std::shared_ptr<LoadStrategyTest> newStrategy);
 
     // odczyt
     int getPosition() const;

@@ -14,8 +14,8 @@ set(SOURCE_FILES
         src/Loadable.cpp
         include/Truck.h
         src/Truck.cpp
-        include/LoadStrategy.h
-        src/LoadStrategy.cpp
+        include/LoadStrategyTest.h
+        src/LoadStrategyTest.cpp
 )
 
 add_library(Library ${SOURCE_FILES})
@@ -39,8 +39,8 @@ set(SOURCE_TEST_CONTAINER_FILES
         test/ContainerStackTest.cpp
         test/CraneTest.cpp
         test/TruckTest.cpp
-        include/LoadStrategy.h
-        test/LoadStrategy.cpp)
+        include/LoadStrategyTest.h
+        test/LoadStrategyTest.cpp)
 
 add_executable (ContainerTester ${SOURCE_TEST_CONTAINER_FILES})
 # add library with tested claseses to then tester program if necessary

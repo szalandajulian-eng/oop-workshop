@@ -2,7 +2,7 @@
 // Created by Julian Szałanda-Ośniecki on 10/12/2026.
 //
 
-#include "LoadStrategy.h"
+#include "LoadStrategyTest.h"
 
 bool CheckFreePlaceStrategy::canPutDown(const Container&, ContainerStack& stack) const {
     return stack.canTake();

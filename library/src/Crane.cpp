@@ -1,8 +1,25 @@
+//
+// Created by Julian Szałanda-Ośniecki on 12/11/2026.
+//
+
 #include "Crane.h"
 #include <stdexcept>
+#include <utility>
 
-// Nowy dźwig jest zaparkowany.
-Crane::Crane() : position(PARKED) {
+// Nowy dźwig jest zaparkowany i dostaje strategię kładzenia kontenerów.
+Crane::Crane(std::shared_ptr<LoadStrategyTest> strategy)
+    : position(PARKED), strategy(std::move(strategy)) {
+    if (!this->strategy) {
+        throw std::invalid_argument("Crane requires a load strategy");
+    }
+}
+
+// Podmiana strategii w trakcie działania programu.
+void Crane::changeStrategy(std::shared_ptr<LoadStrategyTest> newStrategy) {
+    if (!newStrategy) {
+        throw std::invalid_argument("Crane requires a load strategy");
+    }
+    strategy = std::move(newStrategy);
 }
 
 // ----- Stan dźwigu -----
@@ -149,9 +166,8 @@ bool Crane::canPickUp() {
            && stackAt(position).getSize() > 0;
 }
 
-// Dźwig czeka pełny, a stos nie jest pełny.
+// Dźwig czeka pełny, a o tym, czy może położyć kontener, decyduje strategia.
 bool Crane::canPutDown() {
     return isWaitingFull()
-           && stackAt(position).getSize()
-              < stackAt(position).getCapacity();
+           && strategy->canPutDown(container, stackAt(position));
 }

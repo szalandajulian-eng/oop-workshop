@@ -9,21 +9,21 @@
 #include "ContainerStack.h"
 
 // Interfejs: czy dany kontener wolno położyć na danym stosie?
-class LoadStrategy {
+class LoadStrategyTest {
 public:
-    virtual ~LoadStrategy() = default;
+    virtual ~LoadStrategyTest() = default;
     virtual bool canPutDown(const Container& container, ContainerStack& stack) const = 0;
 };
 
 // Sprawdza tylko, czy na stosie jest wolne miejsce.
-class CheckFreePlaceStrategy : public LoadStrategy {
+class CheckFreePlaceStrategy : public LoadStrategyTest {
 public:
     bool canPutDown(const Container& container, ContainerStack& stack) const override;
 };
 
 // Sprawdza wolne miejsce oraz to, czy kontenery pod spodem
 // wytrzymają ciężar nowego kontenera i wszystkiego nad nimi.
-class CheckPlaceAndWeightStrategy : public LoadStrategy {
+class CheckPlaceAndWeightStrategy : public LoadStrategyTest {
 public:
     bool canPutDown(const Container& container, ContainerStack& stack) const override;
 };
